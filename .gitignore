@@ -1,0 +1,17 @@
+# Build outputs
+bin/
+obj/
+*.user
+*.suo
+.vs/
+.idea/
+*.log
+
+# Compile-time references (do not commit extracted game DLLs)
+refs/
+
+# Local packaging outputs
+dist/
+artifacts/
+staging/
+*.zip

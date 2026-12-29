@@ -1,0 +1,16 @@
+<Project>
+  <PropertyGroup>
+    <CesiumSdkDir Condition="'$(CesiumSdkDir)' == ''">$([MSBuild]::EnsureTrailingSlash('$(MSBuildThisFileDirectory)refs'))</CesiumSdkDir>
+    <GameRefsDir Condition="'$(GameRefsDir)' == '' and '$(CESIUM_GAME_REFS)' != ''">$([MSBuild]::EnsureTrailingSlash('$(CESIUM_GAME_REFS)'))</GameRefsDir>
+    <GameRefsDir Condition="'$(GameRefsDir)' == ''">$([MSBuild]::EnsureTrailingSlash('$(MSBuildThisFileDirectory)refs\game'))</GameRefsDir>
+  </PropertyGroup>
+
+  <Target Name="SkipAnimVerifyReferencePaths" BeforeTargets="PrepareForBuild">
+    <ItemGroup>
+      <_SkipAnimMissingReference Include="@(Reference)"
+                                 Condition="'%(Reference.HintPath)' != '' and !Exists('%(Reference.HintPath)')" />
+    </ItemGroup>
+    <Error Condition="'@(_SkipAnimMissingReference)' != ''"
+           Text="SkipAnimMod: 缺少引用的程序集 @(_SkipAnimMissingReference->'%(HintPath)', '; ')。请准备 refs\（或设置 CESIUM_GAME_REFS）。" />
+  </Target>
+</Project>
